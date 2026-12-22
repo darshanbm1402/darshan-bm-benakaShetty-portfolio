@@ -1,0 +1,248 @@
+.experience {
+  position: relative;
+  padding: 8rem 2rem;
+  overflow: hidden;
+}
+
+.experience-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.experience-header {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: end;
+  margin-top: 2.5rem;
+}
+
+.experience-header h2 {
+  max-width: 700px;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.experience-header h2 span {
+  color: var(--accent);
+}
+
+.experience-header p {
+  max-width: 450px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.timeline {
+  position: relative;
+  max-width: 950px;
+  margin-top: 5rem;
+  margin-left: 4rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 2rem;
+  padding-bottom: 3.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--accent);
+  box-shadow:
+    0 0 0 7px var(--bg-primary),
+    0 0 20px var(--accent-glow);
+  transition: all var(--transition-normal);
+}
+
+.timeline-item:hover .timeline-marker {
+  background: var(--accent);
+  color: white;
+  transform: scale(1.08);
+}
+
+.timeline-content {
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.timeline-item:hover .timeline-content {
+  border-color: var(--accent);
+  box-shadow: 0 15px 35px var(--accent-glow);
+  transform: translateX(5px);
+}
+
+.timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.timeline-year {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.timeline-type {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-content h3 {
+  margin-top: 1.25rem;
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
+
+.experience-company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.experience-company h4 {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.experience-company span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.experience-description {
+  margin-top: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.experience-highlights {
+  margin-top: 1.6rem;
+}
+
+.experience-highlights h5 {
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.experience-highlights ul {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.experience-highlights li {
+  padding-left: 0.3rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.experience-highlights li::marker {
+  color: var(--accent);
+}
+
+.experience-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.experience-tech span {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .experience {
+    padding: 6rem 1.25rem;
+  }
+  .experience-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .timeline {
+    margin-left: 0;
+    margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .timeline::before {
+    left: 19px;
+  }
+  .timeline-item {
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+  .timeline-marker {
+    width: 40px;
+    height: 40px;
+  }
+  .timeline-content {
+    padding: 1.1rem;
+  }
+  .timeline-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .timeline-content h3 {
+    font-size: 1.2rem;
+  }
+  .experience-company {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}

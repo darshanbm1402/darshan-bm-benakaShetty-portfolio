@@ -1,0 +1,59 @@
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    circle,
+    var(--accent-glow) 0%,
+    transparent 70%
+  );
+
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0.4;
+  filter: blur(12px);
+
+  will-change: transform;
+
+  transition:
+    opacity var(--transition-normal),
+    background var(--transition-normal);
+}
+
+/* Keep the glow behind the page content */
+.navbar,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Disable on touch-first devices */
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  .cursor-glow {
+    width: 180px;
+    height: 180px;
+    opacity: 0.3;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+    will-change: auto;
+  }
+}
